@@ -1,0 +1,21 @@
+{
+  "name": "chatgpt-computer-use-mcp",
+  "version": "1.0.0",
+  "description": "ChatGPT's Windows computer use as a local MCP server for any AI agent. No ChatGPT app, no login, no API key.",
+  "type": "module",
+  "exports": "./src/sdk.mjs",
+  "bin": { "chatgpt-computer-use-mcp": "src/index.mjs" },
+  "files": ["src"],
+  "scripts": {
+    "start": "node src/index.mjs",
+    "check": "node src/index.mjs --check",
+    "test": "node --test test/desktop.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "os": ["win32"],
+  "keywords": ["mcp", "mcp-server", "computer-use", "chatgpt", "codex", "windows", "desktop-automation", "ai-agents", "claude", "cursor"],
+  "repository": { "type": "git", "url": "git+https://github.com/vibheksoni/chatgpt-computer-use-mcp.git" },
+  "homepage": "https://github.com/vibheksoni/chatgpt-computer-use-mcp#readme",
+  "author": "Vibhek Soni",
+  "license": "MIT"
+}

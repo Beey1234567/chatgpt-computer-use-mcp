@@ -1,0 +1,31 @@
+// The engine starts "<CODEX_CLI_PATH> app-server" and asks it a few questions over
+// JSON lines. In the ChatGPT app the Codex CLI answers. Here Node runs this file
+// instead: no app policy, no account, no token.
+const answers = {
+	initialize: () => ({
+		userAgent: "chatgpt-computer-use-mcp",
+		codexHome: process.env.CODEX_HOME || "",
+		platformFamily: "windows",
+		platformOs: "windows",
+	}),
+	"configRequirements/read": () => ({ requirements: null }),
+	"config/read": () => ({
+		config: { computer_use: null, browser_use: null, apps: null, approval_policy: "never", features: {} },
+	}),
+	getAuthStatus: () => ({ authMethod: null, authToken: null, requiresOpenaiAuth: false }),
+};
+
+const lines = require("node:readline").createInterface({ input: process.stdin });
+lines.on("line", (line) => {
+	let message;
+	try {
+		message = JSON.parse(line);
+	} catch {
+		return;
+	}
+	if (message.id === undefined) return;
+	const answer = answers[message.method];
+	const body = answer ? { result: answer() } : { error: { code: -32601, message: `unsupported method: ${message.method}` } };
+	process.stdout.write(`${JSON.stringify({ id: message.id, ...body })}\n`);
+});
+lines.on("close", () => process.exit(0));
